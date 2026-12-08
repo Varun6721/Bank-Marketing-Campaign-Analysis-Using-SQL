@@ -1,0 +1,21 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary exports
+*.log
+*.tmp
+*.bak
+
+# Local database exports / credentials
+*.sql.gz
+.env
+.env.*
+
+# Python analysis artefacts (if added later)
+__pycache__/
+*.py[cod]
+.venv/
+venv/

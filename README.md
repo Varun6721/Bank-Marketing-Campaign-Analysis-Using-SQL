@@ -1,201 +1,111 @@
-# 🏦 Bank Marketing Campaign Analysis Using SQL
+# Bank Marketing Campaign Analysis | SQL Portfolio Project
 
-## 📌 Project Overview
+## Project overview
 
-This project focuses on analysing banking customer data using **MySQL** to identify customer behaviour, financial patterns, customer segments, and marketing campaign subscription trends.
+This project analyses a bank marketing dataset using **MySQL 8.0+**. The goal is to explore customer demographics and financial profiles, segment customers, and evaluate term-deposit subscription patterns to support marketing decisions.
 
-The primary objective is to solve real-world business requirements using SQL queries and transform raw customer data into meaningful business insights.
+This repository currently documents the work completed through **Levels 1–4** of the project: SQL fundamentals, aggregation, customer segmentation, and subqueries.
 
-This project follows a client-based approach, where business requirements are translated into SQL queries and analytical solutions.
+## Business problem
 
-## 🎯 Business Objectives
+The bank wants to understand:
 
-- Understand customer demographics and financial behaviour.
-- Analyse customer distribution across different job categories.
-- Identify high-value customers based on account balances.
-- Segment customers based on age, balance, education, and loan status.
-- Analyse term deposit subscription patterns.
-- Identify customer categories with higher subscription counts.
-- Evaluate marketing campaign performance.
-- Practise SQL querying, data aggregation, and advanced analytical techniques.
+- Who its customers are and how they are distributed across demographic groups.
+- How customer balances and loan status vary by customer segment.
+- Which job, age, education, and marital groups show stronger subscription outcomes.
+- How campaign contact history relates to subscription behaviour.
+- Which customers or segments stand above relevant averages.
 
-## 📂 Dataset Information
+## Dataset
 
-**Dataset Name:** Bank Marketing Dataset
+- File: `data/bank_market.csv`
+- Rows: 45,211
+- Columns: 18
+- Subscription outcome: `y` (`yes` / `no`)
+- Subscribers: 5,289
+- Non-subscribers: 39,922
+- Overall subscription rate: **11.70%**
+- Duplicate full rows detected: 0
+- Missing values detected: 0
 
-**Table Name:** `bank_market`
+See [`docs/data_dictionary.md`](docs/data_dictionary.md) for column definitions and data notes. The value `unknown` is used as a category in some fields; it should not automatically be treated as SQL `NULL`.
 
-**Total Records:** 45,211
+## Tools and SQL concepts
 
-**Total Columns:** 18
+**Tools:** MySQL 8.0+, MySQL Workbench, Git, GitHub.
 
-### Dataset Columns
+**SQL concepts covered:**
 
-| Column Name | Description |
-|---|---|
-| Cust_num | Unique customer identification number |
-| age | Age of the customer |
-| job | Customer's occupation |
-| marital | Marital status |
-| education | Education qualification |
-| default | Credit default status |
-| balance | Average yearly account balance |
-| housing | Housing loan status |
-| loan | Personal loan status |
-| contact | Communication contact type |
-| day | Last contact day of the month |
-| month | Last contact month |
-| duration | Last contact duration in seconds |
-| campaign | Number of contacts during the current campaign |
-| pdays | Days since the customer was previously contacted |
-| previous | Number of contacts before the current campaign |
-| poutcome | Outcome of the previous campaign |
-| y | Term deposit subscription status (yes/no) |
+- `SELECT`, `WHERE`, `DISTINCT`, `ORDER BY`, `LIMIT`
+- Comparison operators, `AND`, `OR`, `BETWEEN`, `IN`
+- Aggregate functions: `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`
+- `GROUP BY` and `HAVING`
+- `CASE WHEN` for customer segmentation
+- Conditional aggregation for subscription rates
+- Scalar, nested, and correlated subqueries
 
-## 🛠️ Technologies Used
-
-- **MySQL** – Database management and querying.
-- **SQL** – Data extraction, transformation, aggregation, and analysis.
-- **GitHub** – Project documentation and version control.
-
-## 📊 Dataset Overview
-
-Initial dataset exploration identified:
-
-- Total customers: 45,211
-- Subscribed customers: 5,289
-- Non-subscribed customers: 39,922
-- Duplicate records: 0
-- Missing values: 0
-
-## 📚 SQL Concepts Implemented
-
-This project covers four levels of SQL business analytics.
-
-### Level 1 – SQL Fundamentals
-
-- SELECT and FROM
-- WHERE
-- DISTINCT
-- AND, OR, NOT
-- IN and BETWEEN
-- ORDER BY
-- LIMIT
-- Comparison operators
-
-### Level 2 – Aggregate Functions and Grouping
-
-- COUNT()
-- SUM()
-- AVG()
-- MIN()
-- MAX()
-- GROUP BY
-- HAVING
-- Aggregate filtering
-- Sorting aggregated results
-
-### Level 3 – Customer Segmentation and Business Analysis
-
-- CASE WHEN
-- Conditional filtering
-- Customer age segmentation
-- Account balance categorisation
-- Loan-based customer segmentation
-- Subscription rate analysis
-- Multi-column grouping
-- Conditional aggregation
-
-### Level 4 – Subqueries and Nested Analysis
-
-- Single-row subqueries
-- Multi-row subqueries
-- Nested subqueries
-- Correlated subqueries
-- Subqueries with WHERE
-- Subqueries with HAVING
-- Derived tables
-- Comparing individual customers against group averages
-
-## 💼 Business Requirements Solved
-
-A total of **55 business requirements** have been covered across the first four levels.
-
-Some key business questions addressed include:
-
-1. What is the total number of customers in the bank?
-2. Which job categories have the highest customer count?
-3. Which customers have the highest account balances?
-4. What is the average account balance across different occupations?
-5. Which age groups have higher subscription counts?
-6. Which customer segments have higher subscription rates?
-7. Which job categories have subscription counts above the overall average?
-8. Who are the customers with balances among the top five distinct balances?
-9. Which customers have subscribed and have balances above the average balance of subscribers?
-10. Which month recorded the highest number of subscriptions?
-
-## 📁 Project Structure
+## Repository structure
 
 ```text
-bank-marketing-sql-analysis/
-│
+bank-marketing-sql-project/
 ├── data/
 │   └── bank_market.csv
-│
-├── sql/
-│   ├── 01_beginner_queries.sql
-│   ├── 02_aggregate_functions.sql
-│   ├── 03_customer_segmentation.sql
-│   └── 04_subqueries.sql
-│
 ├── docs/
-│   └── business_requirements.md
-│
-├── README.md
-└── LICENSE
+│   └── data_dictionary.md
+├── sql/
+│   ├── 00_create_database_and_table.sql
+│   ├── 01_beginner_and_aggregation.sql
+│   ├── 02_customer_segmentation.sql
+│   └── 03_subqueries.sql
+├── .gitignore
+└── README.md
 ```
 
-## 🚀 How to Run This Project
+## How to run the project
 
-1. Clone or download this GitHub repository.
-2. Open MySQL Workbench.
-3. Create a database for the project.
-4. Import the `bank_market.csv` dataset into MySQL.
-5. Create the table using the appropriate column names and data types.
-6. Execute the SQL scripts available in the `sql` folder.
-7. Review the query outputs and analyse the results.
+1. Install MySQL 8.0 or later and open MySQL Workbench.
+2. Run `sql/00_create_database_and_table.sql` to create the database and table.
+3. Import `data/bank_market.csv` into `bank_marketing_analytics.bank_market` using MySQL Workbench's **Table Data Import Wizard**. Ensure the first row is treated as headers and the columns are mapped in their original order.
+4. Run the validation queries at the bottom of the setup script. Confirm that the table contains 45,211 records and that `Cust_num` is unique.
+5. Execute the SQL files in numerical order.
 
-## 📈 Learning Outcomes
+> If you use a different MySQL import method, adjust the file path and local-infile permissions for your own environment. Do not commit database passwords or credentials.
 
-Through this project, I have gained practical experience in:
+## Business requirements completed
 
-- Translating business requirements into SQL queries.
-- Analysing structured banking customer data.
-- Performing data aggregation and segmentation.
-- Writing nested and correlated subqueries.
-- Solving real-world business problems using SQL.
-- Developing analytical and logical problem-solving skills.
+| Level | Focus | Requirement IDs |
+|---|---|---|
+| 1 | SQL fundamentals and filtering | BR-01 to BR-15 |
+| 2 | Aggregations and grouped analysis | BR-16 to BR-30 |
+| 3 | Customer segmentation and conditional analysis | BR-31 to BR-45 |
+| 4 | Subqueries and comparative analysis | BR-46 to BR-55 |
 
-## 🔮 Future Enhancements
+The SQL files contain a reproducible reference solution set for these requirements. Review each query against the business definition and adapt it if your own interpretation or database environment differs.
 
-I plan to extend this project by implementing:
+## Initial observations
 
-- Level 5: Common Table Expressions (CTEs) and Window Functions.
-- Level 6: Advanced Marketing Campaign Performance Analysis.
-- Level 7: SQL Query Optimisation, Indexing and Performance Analysis.
-- Level 8: Final Business Intelligence and Management Reporting.
-- Power BI Dashboard for interactive campaign performance visualisation.
+- The dataset contains 45,211 customer records.
+- 5,289 customers subscribed, representing approximately 11.70% of the dataset.
+- 39,922 customers did not subscribe.
+- No duplicate full rows or missing values were detected in the supplied CSV.
 
-## 👨‍💻 Author
+These are descriptive observations, not evidence that any customer attribute causes subscription. Campaign duration is recorded after contact and should not be treated as a pre-contact targeting variable.
 
-**Varun Krishna Gopu**
+## Future improvements
 
-B.Tech – Computer Science and Data Science
+The next project phase can add:
 
-**Areas of Interest:** Data Analytics | Data Science | SQL | Power BI | Business Intelligence
+- Level 5: CTEs and window functions.
+- Level 6: Campaign performance deep dive.
+- Level 7: Indexing, `EXPLAIN`, transactions, and query optimisation.
+- Level 8: Final management report and recommendations.
+- A Power BI dashboard based on validated SQL views or query outputs.
 
----
+## Important data-use note
 
-⭐ If you find this project useful, feel free to explore the repository and share your feedback!
+Before making this repository public, verify that you have permission to redistribute the exact CSV file and include any attribution or licence required by its original source. If redistribution is not permitted, remove `data/bank_market.csv` from the repository and add instructions explaining where authorised users can obtain it.
 
-**This project is part of my continuous journey towards becoming a skilled Data Analyst.**
+## Author
+
+**Varun Krishna Gopu**  
+SQL | Data Analytics | MySQL | Business Analysis
