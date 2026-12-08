@@ -1,3 +1,4 @@
+<img width="1936" height="1022" alt="image" src="https://github.com/user-attachments/assets/c15e1272-5649-4660-8f38-d5b4d24412c0" />
 # Bank Marketing Campaign Analysis | SQL Portfolio Project
 
 ## Project overview
